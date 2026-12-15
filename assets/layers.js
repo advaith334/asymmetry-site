@@ -7,6 +7,16 @@
     group, plane:group.querySelector('.plane'), label:group.querySelector('.callout'),
     detail:group.querySelector('.detail'), beam:group.querySelector('.beam')
   }));
+  // Reveal each transparent studio pass only after it has loaded. The
+  // inverse isometric projection keeps the beveled edges aligned with the grid.
+  layers.forEach(({plane})=>{
+    const image=plane.querySelector('.render');
+    image.onload=()=>{
+      image.setAttribute('opacity','1');
+      plane.querySelector('.vector').setAttribute('opacity','0');
+    };
+    image.setAttribute('href',image.dataset.src);
+  });
   const grid=stage.querySelector('#back-grid');
   const packet=stage.querySelector('#packet');
   const rails=stage.querySelector('#rails');
