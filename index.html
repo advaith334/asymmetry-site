@@ -12,8 +12,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap">
   <link rel="stylesheet" href="/assets/site.css?v=50">
   <link rel="stylesheet" href="/assets/layers.css?v=1">
-  <script src="/assets/layers.js?v=2" defer></script>
-  <script src="/assets/site.js?v=49" defer></script>
+  <script src="/assets/layers.js?v=3" defer></script>
+  <link rel="stylesheet" href="/assets/journey.css?v=1">
+  <script src="/assets/journey.js?v=1" defer></script>
   <script src="/assets/fx.js?v=51" defer></script>
 </head>
 <body>
@@ -48,7 +49,7 @@
                 <pattern id="mesh" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#a8ada9"/></pattern>
                 <pattern id="ruling" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0V16" stroke="currentColor" stroke-width="1"/></pattern>
                 <pattern id="cells" width="32" height="32" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="30" height="30" rx="1" fill="none" stroke="#8da99b"/></pattern>
-                <linearGradient id="scan"><stop stop-color="#00a05b" stop-opacity="0"/><stop offset="1" stop-color="#00a05b" stop-opacity=".42"/></linearGradient>
+                <linearGradient id="scan"><stop stop-color="#00a05b" stop-opacity="0"/><stop offset="1" stop-color="#00a05b" stop-opacity=".25"/></linearGradient>
                 <clipPath id="bounds"><rect x="-128" y="-128" width="256" height="256"/></clipPath>
                 <radialGradient id="soft"><stop offset=".4" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
                 <mask id="edges"><rect width="540" height="510" fill="url(#soft)"/></mask>
@@ -70,7 +71,7 @@
                 <g class="callout">
                   <path d="M181 0H208L225 -17H329" stroke="#868d89" fill="none"/>
                   <text x="329" y="-28" text-anchor="end">Merchants</text>
-                  <circle cx="181" cy="0" r="4" fill="#0f9d58"/>
+                  <path d="M177 -4h8v8h-8z" fill="#0f9d58"/>
                 </g>
               </g>
               <g class="plate" transform="translate(203 255)">
@@ -88,7 +89,7 @@
                 <g class="callout">
                   <path d="M181 0H208L225 -17H329" stroke="#868d89" fill="none"/>
                   <text x="329" y="-28" text-anchor="end">Listings</text>
-                  <circle cx="181" cy="0" r="4" fill="#0f9d58"/>
+                  <path d="M177 -4h8v8h-8z" fill="#0f9d58"/>
                 </g>
               </g>
               <g class="plate" transform="translate(203 161)">
@@ -107,10 +108,9 @@
                 <g class="callout">
                   <path d="M181 0H208L225 -17H329" stroke="#868d89" fill="none"/>
                   <text x="329" y="-28" text-anchor="end">Asymmetry API</text>
-                  <circle cx="181" cy="0" r="4" fill="#0f9d58"/>
+                  <path d="M177 -4h8v8h-8z" fill="#0f9d58"/>
                 </g>
               </g>
-              <g id="packet" opacity="0"><circle r="13" fill="#00a25d" opacity=".17"/><circle r="5" fill="#00a25d" stroke="white" stroke-width="1.5"/></g>
             </svg>
           </div>
         </div>
@@ -119,197 +119,85 @@
     </section>
 
     <div class="after-hero">
-    <figure class="shelf wide" aria-label="How a request flows through Asymmetry">
-      <div class="shelf-card">
-        <div class="fig-top"><span>One request, start to finish</span><button class="replay" type="button">Replay ↺</button></div>
-<div class="shelf-body">
-            <div class="shelf-side">
-              <div class="request"><span class="mono">Agent request</span><p>“Running shoes for wide feet, size 11, under $140, here by Friday.”</p></div>
-              <ol class="checks" aria-label="Checks, run on live data">
-                <li class="done" data-left="52"><span class="tick"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="m1.5 5.2 2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span>Under $140</span><span class="left">52 left</span></li>
-                <li class="done" data-left="24"><span class="tick"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="m1.5 5.2 2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span>Wide fit, size 11 in stock</span><span class="left">24 left</span></li>
-                <li class="done" data-left="9"><span class="tick"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="m1.5 5.2 2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span>Arrives by Friday</span><span class="left">9 left</span></li>
-                <li class="done" data-left="1"><span class="tick"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="m1.5 5.2 2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span>Easy returns, 4.5★+</span><span class="left">1 left</span></li>
-              </ol>
-            </div>
-            <div class="shelf-main">
-              <div class="grid-top"><span class="p1-label">Page one: what a screen shows</span><span class="count"><b>1</b> of 96 listings left</span></div>
-              <div class="shelf-grid" aria-hidden="true">
-              <span class="cell p1 out" data-out="1"></span>
-              <span class="cell p1 out" data-out="1"></span>
-              <span class="cell p1 out" data-out="2"></span>
-              <span class="cell p1 out" data-out="1"></span>
-              <span class="cell p1 out" data-out="3"></span>
-              <span class="cell p1 out" data-out="1"></span>
-              <span class="cell p1 out" data-out="2"></span>
-              <span class="cell p1 out" data-out="1"></span>
-              <span class="cell p1 out" data-out="4"></span>
-              <span class="cell p1 out" data-out="2"></span>
-              <span class="cell p1 out" data-out="1"></span>
-              <span class="cell p1 out" data-out="3"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="3"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="3"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="3"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="4"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="4"></span>
-              <span class="cell out" data-out="3"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="4"></span>
-              <span class="cell out" data-out="4"></span>
-              <span class="cell out" data-out="3"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="4"></span>
-              <span class="cell out" data-out="3"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="4"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="3"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="3"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="4"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="3"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell win"></span>
-              <span class="cell out" data-out="3"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="3"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="3"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="3"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="2"></span>
-              <span class="cell out" data-out="1"></span>
-              <span class="cell out" data-out="2"></span>
-              </div>
-              <div class="pick show"><span class="pick-chip"><i aria-hidden="true"></i>Listing 77</span><span class="arrow" aria-hidden="true">→</span><span class="checkout"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m1.5 6.2 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Checkout</span></div>
-              <div class="after">
-                <div class="after-head">After checkout</div>
-                <ol class="after-track">
-                  <li class="on"><span class="mono">Day 0</span><p>Ordered with the agent’s card</p></li>
-                  <li class="on"><span class="mono">Day 2</span><p>Shipped, arrives Friday</p></li>
-                  <li class="on"><span class="mono">Day 9</span><p>Price dropped. <b>$14 refund claimed</b></p></li>
-                  <li class="on"><span class="mono">Day 25</span><p>Return window closing. Checks with you</p></li>
-                </ol>
-              </div>
-            </div>
+    <section class="selection" id="product" aria-labelledby="selection-title">
+      <div class="selection-stage">
+        <div class="wide scene">
+          <div class="brief">
+            <p class="eyeline">01 / Search &nbsp; + &nbsp; compare</p>
+            <h2 id="selection-title">96 listings. <br>One <span>match.</span></h2>
+            <p class="statement">“Find me running shoes in a wide 11, under $140, here by Friday.”</p>
+            <ol class="criteria">
+              <li><span>Under $140</span><b>52</b></li>
+              <li><span>Wide fit, size 11 in stock</span><b>24</b></li>
+              <li><span>Delivery by Friday</span><b>09</b></li>
+              <li><span>Easy returns and 4.5+ stars</span><b>01</b></li>
+            </ol>
           </div>
+          <figure class="matrix">
+            <div class="matrix-head"><span>Sample search</span><span><b id="remaining">01</b> / 96</span></div>
+            <canvas id="field" width="1200" height="920" aria-hidden="true"></canvas>
+            <figcaption><span>Listing 77</span><span>Size 11 W</span><strong>$128.00</strong></figcaption>
+          </figure>
+        </div>
       </div>
-      <figcaption class="fig-caption">The best match is rarely on page one. And the job doesn’t end at checkout.</figcaption>
-    </figure>
-
-    <section class="block wide" id="product" aria-labelledby="product-title">
-      <div class="block-head">
-        <div><p class="label">What we do</p><h2 id="product-title">One API for the whole purchase.</h2></div>
-        <p class="body">Not just search, and not just checkout. One request goes all the way through.</p>
+    </section>
+    <section class="wide scene purchase" aria-labelledby="purchase-title">
+      <figure class="printer" aria-label="Sample order receipt">
+        <div class="paper">
+          <div class="receipt-title"><svg class="brand-mark" viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><rect x="4.40" y="4.40" width="3.20" height="3.20" rx="0.60" fill="currentColor" transform="rotate(0.0 6 6)"/><rect x="13.68" y="3.67" width="4.65" height="4.65" rx="0.80" fill="currentColor" transform="rotate(11.2 16 6)"/><rect x="22.95" y="2.95" width="6.10" height="6.10" rx="1.00" fill="currentColor" transform="rotate(22.5 26 6)"/><rect x="3.67" y="13.68" width="4.65" height="4.65" rx="0.80" fill="currentColor" transform="rotate(11.2 6 16)"/><rect x="12.95" y="12.95" width="6.10" height="6.10" rx="1.00" fill="currentColor" transform="rotate(22.5 16 16)"/><rect x="22.23" y="12.22" width="7.55" height="7.55" rx="1.20" fill="currentColor" transform="rotate(33.8 26 16)"/><rect x="2.95" y="22.95" width="6.10" height="6.10" rx="1.00" fill="currentColor" transform="rotate(22.5 6 26)"/><rect x="12.22" y="22.23" width="7.55" height="7.55" rx="1.20" fill="currentColor" transform="rotate(33.8 16 26)"/><rect x="21.00" y="21.00" width="10.00" height="10.00" rx="1.40" fill="var(--accent)" transform="rotate(45.0 26 26)"/></svg><strong>asymmetry</strong><span>#4182</span></div>
+          <div class="line-item"><span>Running shoes<br><small>Size 11 &nbsp; / &nbsp; Wide</small></span><span>$128.00</span></div>
+          <div class="line-item"><span>Delivery by Friday</span><span>$0.00</span></div>
+          <div class="receipt-total"><span>Total</span><b>$128.00</b></div>
+          <div class="barcode" aria-hidden="true"></div>
+          <p>Sample order &nbsp; / &nbsp; USD</p>
+        </div>
+      </figure>
+      <div>
+        <p class="eyeline">02 / Checkout &nbsp; + &nbsp; follow-up</p>
+        <h2 id="purchase-title">Beyond <span>checkout.</span></h2>
+        <p class="statement">The same agent can follow the order, check for a price drop and help with a return.</p>
+        <ol class="timeline">
+          <li><time>Day 01</time>Order placed with buyer approval</li>
+          <li><time>Day 02</time>Shipment confirmed for Friday</li>
+          <li><time>Day 09</time>Price drops by $14</li>
+          <li><time>Day 25</time>Return window reminder</li>
+        </ol>
       </div>
-      <ol class="pipeline">
-        <li class="step" style="--tint:#ffe1cf">
-          <span class="n mono">01</span>
-          <div class="vignette find" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="pick"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
-          <h3>Find</h3><p>Every listing, not just page one.</p>
-        </li>
-        <li class="step" style="--tint:#dbe8ff">
-          <span class="n mono">02</span>
-          <div class="vignette check" aria-hidden="true"><span>Under $140 <b>✓</b></span><span>Size 11, wide <b>✓</b></span><span>Here by Friday <b>✓</b></span></div>
-          <h3>Check</h3><p>Price, stock, size and delivery, checked live.</p>
-        </li>
-        <li class="step" style="--tint:#dff3e4">
-          <span class="n mono">03</span>
-          <div class="vignette buy" aria-hidden="true"><span class="mono">Order #4182</span><b>Placed ✓</b><span class="mono">$128.00 · card ···42</span></div>
-          <h3>Buy</h3><p>Checkout through the same API.</p>
-        </li>
-        <li class="step" style="--tint:#f0e0ff">
-          <span class="n mono">04</span>
-          <div class="vignette after" aria-hidden="true"><span><i></i>Shipped</span><span><i class="g"></i>Price drop · $14 back</span><span><i></i>Return window · day 25</span></div>
-          <h3>Look after</h3><p>Delivery, price drops, returns and reorders.</p>
-        </li>
-      </ol>
     </section>
     <section class="logos" aria-labelledby="logos-title">
-      <p class="label" id="logos-title">Works across stores and service providers, and any other site</p>
+      <p class="label" id="logos-title">Stores and service providers</p>
       <div class="marquee logo-marquee"><ul class="marquee-track" aria-label="Stores and services"><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/amazon.svg)"></i><span class="sr-only">Amazon</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/walmart.svg)"></i><span class="sr-only">Walmart</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/target.svg)"></i><span class="sr-only">Target</span></li><li class="brand-word">Best Buy</li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/ebay.svg)"></i><span class="sr-only">eBay</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/etsy.svg)"></i><span class="sr-only">Etsy</span></li><li class="brand-word">The Home Depot</li><li class="brand-word">Costco</li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/macys.svg)"></i><span class="sr-only">Macy's</span></li><li class="brand-word">Wayfair</li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/ikea.svg)"></i><span class="sr-only">IKEA</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/shopify.svg)"></i><span class="sr-only">Shopify stores</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/apple.svg)"></i><span class="sr-only">Apple</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/nike.svg)"></i><span class="sr-only">Nike</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adidas.svg)"></i><span class="sr-only">Adidas</span></li><li class="brand-word">Sephora</li><li class="brand-word">Chewy</li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/samsclub.svg)"></i><span class="sr-only">Sam's Club</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/newegg.svg)"></i><span class="sr-only">Newegg</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/zara.svg)"></i><span class="sr-only">Zara</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/aliexpress.svg)"></i><span class="sr-only">AliExpress</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/instacart.svg)"></i><span class="sr-only">Instacart</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/doordash.svg)"></i><span class="sr-only">DoorDash</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/ubereats.svg)"></i><span class="sr-only">Uber Eats</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/grubhub.svg)"></i><span class="sr-only">Grubhub</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/starbucks.svg)"></i><span class="sr-only">Starbucks</span></li><li class="brand-word">OpenTable</li><li class="brand-word">Resy</li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/uber.svg)"></i><span class="sr-only">Uber</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/lyft.svg)"></i><span class="sr-only">Lyft</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/airbnb.svg)"></i><span class="sr-only">Airbnb</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/expedia.svg)"></i><span class="sr-only">Expedia</span></li><li class="brand-word">Booking.com</li><li class="brand-word">Zocdoc</li><li class="brand-word">TaskRabbit</li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/thumbtack.svg)"></i><span class="sr-only">Thumbtack</span></li><li class="brand-logo"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/yelp.svg)"></i><span class="sr-only">Yelp</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/amazon.svg)"></i><span class="sr-only">Amazon</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/walmart.svg)"></i><span class="sr-only">Walmart</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/target.svg)"></i><span class="sr-only">Target</span></li><li class="brand-word" aria-hidden="true">Best Buy</li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/ebay.svg)"></i><span class="sr-only">eBay</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/etsy.svg)"></i><span class="sr-only">Etsy</span></li><li class="brand-word" aria-hidden="true">The Home Depot</li><li class="brand-word" aria-hidden="true">Costco</li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/macys.svg)"></i><span class="sr-only">Macy's</span></li><li class="brand-word" aria-hidden="true">Wayfair</li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/ikea.svg)"></i><span class="sr-only">IKEA</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/shopify.svg)"></i><span class="sr-only">Shopify stores</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/apple.svg)"></i><span class="sr-only">Apple</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/nike.svg)"></i><span class="sr-only">Nike</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adidas.svg)"></i><span class="sr-only">Adidas</span></li><li class="brand-word" aria-hidden="true">Sephora</li><li class="brand-word" aria-hidden="true">Chewy</li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/samsclub.svg)"></i><span class="sr-only">Sam's Club</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/newegg.svg)"></i><span class="sr-only">Newegg</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/zara.svg)"></i><span class="sr-only">Zara</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/aliexpress.svg)"></i><span class="sr-only">AliExpress</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/instacart.svg)"></i><span class="sr-only">Instacart</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/doordash.svg)"></i><span class="sr-only">DoorDash</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/ubereats.svg)"></i><span class="sr-only">Uber Eats</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/grubhub.svg)"></i><span class="sr-only">Grubhub</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/starbucks.svg)"></i><span class="sr-only">Starbucks</span></li><li class="brand-word" aria-hidden="true">OpenTable</li><li class="brand-word" aria-hidden="true">Resy</li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/uber.svg)"></i><span class="sr-only">Uber</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/lyft.svg)"></i><span class="sr-only">Lyft</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/airbnb.svg)"></i><span class="sr-only">Airbnb</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/expedia.svg)"></i><span class="sr-only">Expedia</span></li><li class="brand-word" aria-hidden="true">Booking.com</li><li class="brand-word" aria-hidden="true">Zocdoc</li><li class="brand-word" aria-hidden="true">TaskRabbit</li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/thumbtack.svg)"></i><span class="sr-only">Thumbtack</span></li><li class="brand-logo" aria-hidden="true"><i style="--logo:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/yelp.svg)"></i><span class="sr-only">Yelp</span></li></ul></div>
     </section>
-    <section class="buy" aria-labelledby="buy-title">
-      <div class="wide">
-        <p class="label">What agents can buy</p>
-        <h2 id="buy-title">Products, services, and everything in between.</h2>
+    <section class="range" aria-labelledby="buy-title">
+      <div class="wide"><p class="eyeline">03 / Products &nbsp; + &nbsp; services</p>
+        <h2 id="buy-title">What agents can buy.</h2>
       </div>
-      <div class="marquees">
-        <div class="marquee">
-          <ul class="marquee-track" aria-label="Products"><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Groceries</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 6h14v9H5z"/><path d="M3 18h18"/></svg>Electronics</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4 4 7l2 4 2-1v10h8V10l2 1 2-4-5-3a3 3 0 0 1-6 0z"/></svg>Clothing</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 11h18v6H3z"/><path d="M5 17v2M19 17v2"/></svg>Furniture</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 1 2-2h12v3H7a2 2 0 0 1-2-1z"/></svg>Books</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M10 3h4v3h-4z"/><path d="M8 9a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v12H8z"/></svg>Beauty</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="7.5" cy="10" r="1.6"/><circle cx="12" cy="7" r="1.6"/><circle cx="16.5" cy="10" r="1.6"/><path d="M8.5 17c0-2.5 1.6-4.5 3.5-4.5s3.5 2 3.5 4.5c0 1.6-1.6 2.5-3.5 2.5s-3.5-.9-3.5-2.5z"/></svg>Pet supplies</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h16v4H4zM6 13h12v8H6zM12 9v12"/><path d="M12 9c-1-3-5-4-5-1.5S11 9 12 9zM12 9c1-3 5-4 5-1.5S13 9 12 9z"/></svg>Gifts</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg>Home goods</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4.5 9.5c4 1 11 1 15 0M4.5 14.5c4-1 11-1 15 0M12 4c-2.5 4-2.5 12 0 16"/></svg>Sports gear</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Groceries</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 6h14v9H5z"/><path d="M3 18h18"/></svg>Electronics</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4 4 7l2 4 2-1v10h8V10l2 1 2-4-5-3a3 3 0 0 1-6 0z"/></svg>Clothing</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 11h18v6H3z"/><path d="M5 17v2M19 17v2"/></svg>Furniture</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 1 2-2h12v3H7a2 2 0 0 1-2-1z"/></svg>Books</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M10 3h4v3h-4z"/><path d="M8 9a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v12H8z"/></svg>Beauty</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="7.5" cy="10" r="1.6"/><circle cx="12" cy="7" r="1.6"/><circle cx="16.5" cy="10" r="1.6"/><path d="M8.5 17c0-2.5 1.6-4.5 3.5-4.5s3.5 2 3.5 4.5c0 1.6-1.6 2.5-3.5 2.5s-3.5-.9-3.5-2.5z"/></svg>Pet supplies</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h16v4H4zM6 13h12v8H6zM12 9v12"/><path d="M12 9c-1-3-5-4-5-1.5S11 9 12 9zM12 9c1-3 5-4 5-1.5S13 9 12 9z"/></svg>Gifts</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg>Home goods</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4.5 9.5c4 1 11 1 15 0M4.5 14.5c4-1 11-1 15 0M12 4c-2.5 4-2.5 12 0 16"/></svg>Sports gear</li></ul>
-        </div>
-        <div class="marquee reverse">
-          <ul class="marquee-track" aria-label="Services"><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12 21 5l-5 15-3.5-5.5z"/><path d="M12.5 14.5 21 5"/></svg>Flights</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/></svg>Hotels</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z"/></svg>Doctor visits</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2"/><path d="M17 21V3c-2.5 2-3 6-1 9h1"/></svg>Restaurants</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 16h14v-4l-2-5H7l-2 5z"/><path d="M5 16v3M19 16v3"/><circle cx="8.5" cy="12.5" r=".8"/><circle cx="15.5" cy="12.5" r=".8"/></svg>Rides</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7v2M15 11v2M15 15v2"/></svg>Concert tickets</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L10 19.8a2 2 0 0 1-2.8-2.8l9.4-9.4"/><path d="M14.5 5.5 17 3l1.5 1.5"/></svg>Home repairs</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>Cleaning</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8.2 8 20 17M8.2 16 20 7"/></svg>Haircuts</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M18 3v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.6M6 21v-4h4"/></svg>Subscriptions</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.5 7.8-8 9-4.5-1.2-8-4.5-8-9V6z"/></svg>Insurance</li><li class="chip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.2 9 2.2 12 0v-5"/></svg>Classes</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12 21 5l-5 15-3.5-5.5z"/><path d="M12.5 14.5 21 5"/></svg>Flights</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/></svg>Hotels</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z"/></svg>Doctor visits</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2"/><path d="M17 21V3c-2.5 2-3 6-1 9h1"/></svg>Restaurants</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 16h14v-4l-2-5H7l-2 5z"/><path d="M5 16v3M19 16v3"/><circle cx="8.5" cy="12.5" r=".8"/><circle cx="15.5" cy="12.5" r=".8"/></svg>Rides</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7v2M15 11v2M15 15v2"/></svg>Concert tickets</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L10 19.8a2 2 0 0 1-2.8-2.8l9.4-9.4"/><path d="M14.5 5.5 17 3l1.5 1.5"/></svg>Home repairs</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>Cleaning</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8.2 8 20 17M8.2 16 20 7"/></svg>Haircuts</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M18 3v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.6M6 21v-4h4"/></svg>Subscriptions</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.5 7.8-8 9-4.5-1.2-8-4.5-8-9V6z"/></svg>Insurance</li><li class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.2 9 2.2 12 0v-5"/></svg>Classes</li></ul>
-        </div>
-      </div>
+      <div class="type-roll"><div class="type-line"><span>Groceries</span><span>Electronics</span><span>Clothing</span><span>Furniture</span><span>Books</span><span>Beauty</span><span>Pet supplies</span><span>Gifts</span><span>Home goods</span><span>Sports gear</span></div>
+<div class="type-line"><span>Flights</span><span>Hotels</span><span>Doctor visits</span><span>Restaurants</span><span>Rides</span><span>Concert tickets</span><span>Home repairs</span><span>Cleaning</span><span>Haircuts</span><span>Subscriptions</span><span>Insurance</span><span>Classes</span></div>
+</div>
     </section>
-    <section class="block wide" aria-labelledby="gets-title">
-      <div class="block-head">
-        <div><p class="label">Asymmetry API</p><h2 id="gets-title">What your agent gets.</h2></div>
-        <p class="body">One call in, a checked pick and a placed order out, with the follow-up handled.</p>
+    <section class="wide scene api-example" aria-labelledby="gets-title">
+      <div>
+        <p class="eyeline">04 / Developer playground</p>
+        <h2 id="gets-title">Start with <span>a search.</span></h2>
+        <p class="statement">Choose your sources, set a price limit and inspect the listings your agent gets back.</p>
+        <a class="pill primary" href="/playground/">Try the playground</a>
       </div>
-      <div class="gets">
-        <div class="get" style="--tint:#ffe1cf;--rot:-1.5deg"><span class="mono">Speed</span><strong>Seconds</strong><p>From request to placed order.</p></div>
-        <div class="get" style="--tint:#dbe8ff;--rot:1deg"><span class="mono">Coverage</span><strong>Every listing</strong><p>Across stores, not page one of one store.</p></div>
-        <div class="get" style="--tint:#dff3e4;--rot:-.8deg"><span class="mono">Judgment</span><strong>What fits</strong><p>Every requirement checked on live data.</p></div>
-        <div class="get" style="--tint:#fff0c2;--rot:1.4deg"><span class="mono">After the order</span><strong>Handled</strong><p>Tracking, price drops and returns.</p></div>
+      <div class="sample-code">
+        <div><b>POST</b> /v1/search <span>Example</span></div>
+        <pre><code>{
+  "mode": <em>"unified"</em>,
+  "query": <em>"running shoes wide 11"</em>,
+  "maxPrice": <i>13999</i>,
+  "limit": <i>5</i>
+}</code></pre>
+        <p>Prices in USD cents</p>
       </div>
     </section>
     <section class="split wide" id="contact" aria-labelledby="contact-title">
       <div class="sec-head">
-        <p class="label">Contact</p>
-        <h2 id="contact-title">Get early access</h2>
+        <p class="eyeline">05 / Contact</p>
+        <h2 id="contact-title">Get <span>early access.</span></h2>
       </div>
       <div class="sec-body">
         <p class="body first">Tell us what your agent needs to buy. We're working with a small group of teams first.</p>
