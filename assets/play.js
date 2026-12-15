@@ -22,7 +22,7 @@ function validate(){
 }
 function request(){
   const body={mode:'unified',query:el('query').value.trim(),limit:Number(el('limit').value)};
-  if(el('source').value) body.sources=[el('source').value];
+  body.sources=el('source').value?[el('source').value]:['google_shopping','amazon'];
   if(el('min').value) body.minPrice=Math.round(Number(el('min').value)*100);
   if(el('price').value) body.maxPrice=Math.round(Number(el('price').value)*100);
   return body;
