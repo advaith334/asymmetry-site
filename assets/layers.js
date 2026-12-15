@@ -35,7 +35,6 @@
     const p=preference.matches?clamp((64-stage.getBoundingClientRect().top)/Math.max(1,stage.offsetHeight-sticky.offsetHeight)):0;
     if(p===previous)return;
     previous=p;
-    sticky.style.setProperty('--progress',.05+.95*p);
     const open=ramp(p,0,.31), close=ramp(p,.72,.99);
     const spread=open-close;
     const orbit=Math.sin(p*Math.PI*2)*spread;

@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap">
   <link rel="stylesheet" href="/assets/site.css?v=50">
   <script src="/assets/site.js?v=49" defer></script>
-  <link rel="stylesheet" href="/assets/play.css?v=1">
-  <script src="/assets/play.js?v=1" defer></script>
+  <link rel="stylesheet" href="/assets/play.css?v=2">
+  <script src="/assets/play.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -29,49 +29,71 @@
   </header>
   <main class="wide lab" id="main">
     <div class="intro">
-      <h1>Search <span>playground</span></h1>
-      <p>Try a product search, inspect the response, then copy the request.</p>
+      <div>
+        <h1>Search <span>playground</span></h1>
+        <p>Explore sample listings, inspect the JSON, and copy a request.</p>
+      </div>
+      <div class="stack" aria-hidden="true">
+        <img src="/assets/layer-merchants.webp" alt="">
+        <img src="/assets/layer-listings.webp" alt="">
+        <img src="/assets/layer-api.webp" alt="">
+      </div>
     </div>
     <div class="workspace">
       <form id="request">
-        <div class="bar"><strong class="verb">POST</strong><code>/v1/search</code><button type="reset">Reset</button></div>
+        <div class="bar">
+          <b>POST</b><code>/v1/search</code>
+          <button type="button" id="reset">Reset</button>
+        </div>
         <div class="fields">
-          <label for="query">Search query</label>
-          <input id="query" required maxlength="500" value="Wireless headphones" autocomplete="off">
-          <div class="examples"><button type="button">Running shoes</button><button type="button">Desk lamp</button></div>
-          <label for="source">Source</label>
-          <select id="source">
-            <option value="">All sources</option>
-            <option value="google_shopping">Google Shopping</option>
-            <option value="amazon">Amazon</option>
-          </select>
-          <div class="pair">
-            <label>Max price ($)<input type="number" id="price" min="0" max="1000000" step="0.01" placeholder="No limit"></label>
-            <label>Per source<input type="number" id="limit" min="1" max="50" required value="5"></label>
+          <label>Search query<input type="search" id="query" required maxlength="500" value="Wireless headphones" autocomplete="off"></label>
+          <div class="examples">
+            <button type="button">Headphones</button>
+            <button type="button">Running shoes</button>
+            <button type="button">Desk lamp</button>
           </div>
-          <button class="run" type="submit">Run search <kbd>⌘ ↵</kbd></button>
-          <p class="note">Sample listings only. Searches run in your browser and use no API credits.</p>
+          <label>Source
+            <select id="source">
+              <option value="">All sources</option>
+              <option value="google_shopping">Google Shopping</option>
+              <option value="amazon">Amazon</option>
+            </select>
+          </label>
+          <div class="pair">
+            <label>Min price ($)<input type="number" id="min" min="0" max="1000000" step="0.01" placeholder="0.00"></label>
+            <label>Max price ($)<input type="number" id="price" min="0" max="1000000" step="0.01" placeholder="No limit"></label>
+          </div>
+          <label class="limit">Results per source<input type="number" id="limit" min="1" max="50" required value="5"></label>
+          <button class="run" type="submit"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1l11 7-11 7z"/></svg>Run search <kbd>⌘ ↵</kbd></button>
         </div>
       </form>
-      <div class="output">
+      <section class="output" aria-label="Search output">
         <div class="bar tabs" aria-label="Display options" role="group">
-          <button aria-pressed="true" data-view="results">Results</button>
-          <button aria-pressed="false" data-view="json">JSON</button>
-          <button aria-pressed="false" data-view="code">Code</button>
-          <span class="badge">Sandbox</span>
+          <button data-view="results">Results</button>
+          <button data-view="json">JSON</button>
+          <button data-view="code">Code</button>
+          <button data-view="history"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v6l4 2"/></svg>History</button>
         </div>
-        <div id="status" aria-live="polite"></div>
+        <div class="tools">
+          <span id="status" aria-live="polite"></span>
+          <select aria-label="Sort results" id="sort">
+            <option value="rank">Relevance</option>
+            <option value="asc">Price ↑</option>
+            <option value="desc">Price ↓</option>
+          </select>
+          <select aria-label="Language" id="language" hidden><option>curl</option><option>JavaScript</option><option>Python</option></select>
+          <button id="copy" hidden>Copy</button>
+          <button id="clear" hidden>Clear history</button>
+        </div>
         <div id="results"></div>
-        <div id="raw" hidden>
-          <div class="tools">
-            <select aria-label="Language" id="language"><option>curl</option><option>JavaScript</option><option>Python</option></select>
-            <button id="copy">Copy</button>
-          </div>
-          <pre tabindex="0" id="text"></pre>
-        </div>
-      </div>
+        <pre tabindex="0" id="text" hidden></pre>
+        <div id="history" hidden></div>
+      </section>
     </div>
-    <p class="closing">Ready to search live inventory? <a href="/#contact">Talk to us →</a></p>
+    <div class="foot">
+      <span>Sandbox · Sample data only · No credits used</span>
+      <button id="share"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span aria-live="polite">Copy request link</span></button>
+    </div>
     <noscript>Enable JavaScript to run sample searches.</noscript>
   </main>
 </body>

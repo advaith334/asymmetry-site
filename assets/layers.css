@@ -9,13 +9,9 @@
 .hero-copy .lede{max-width:415px;font-size:19px;margin-top:20px}
 .stack-art svg{width:100%;max-height:72svh;overflow:visible}
 .stack-art text{font:13px var(--mono);fill:#1a1d1b}
-.scroll-meter{display:none}
 @media (prefers-reduced-motion:no-preference) and (min-height:650px){
   .scrub .hero-scroll{height:320svh}
   .scrub .hero-sticky{position:sticky;top:64px;height:calc(100svh - 64px)}
-  .scrub .scroll-meter{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font:11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:#575b58}
-  .scroll-meter i{width:104px;height:2px;background:#e3e6e3;position:relative}
-  .scroll-meter i:before{content:"";display:block;height:100%;background:#111;transform-origin:left;transform:scaleX(var(--progress,.05))}
 }
 @media(max-width:860px){
   .hero-grid{grid-template-columns:1fr;align-content:center;gap:12px;max-width:550px;padding-block:16px 48px}
@@ -24,7 +20,6 @@
   .hero-copy .actions{margin-top:16px}
   .stack-art svg{height:min(42svh,93vw);max-width:100%}
   .stack-art text{font-size:16px}
-  .scrub .scroll-meter{bottom:16px}
 }
 @media(max-width:860px) and (max-height:750px){.stack-art svg{height:36svh}.hero-copy :is(h1,h2){font-size:36px}}
 @media(max-width:359px){.hero-copy :is(h1,h2){font-size:32px}}
