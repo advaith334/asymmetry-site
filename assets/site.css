@@ -58,53 +58,14 @@ h2{font-size:30px;line-height:1.12}
 .actions{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
 
 section{padding-block:72px}
-/* hero: a pinned stage. The board starts in the right half; as you scroll it grows to fill the
-   screen, its listings move from products to services to food, then it zooms out past the edges
-   and the cards fly apart, handing over to the rest of the page. */
-.hero-scroll{position:relative;height:500vh}
+/* The pinned hero is progressively enhanced by layers.css. */
+.hero-scroll{position:relative}
 .hero-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
 .hero-grid{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding-top:64px;padding-bottom:24px}
 .hero-copy{min-width:0;opacity:var(--copy,1);transform:translateX(calc((1 - var(--copy,1)) * -40px))}
 .hero h1,.hero-copy h1{font-size:clamp(42px,5.6vw,76px);line-height:.98;letter-spacing:-.045em}
 .hero-copy h1 .hl{background:linear-gradient(transparent 62%,var(--hl) 62%,var(--hl) 92%,transparent 92%);padding:0 .04em}
 .hero-copy .lede{font-size:20px;color:var(--soft);margin-top:24px;max-width:470px}
-.board-slot{height:min(560px,70vh)}
-.board{position:absolute;left:0;top:0;width:0;height:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;
-  background-color:#fbfbfa;background-image:radial-gradient(circle,#d8d5cf 1px,transparent 1.3px);background-size:20px 20px;
-  opacity:var(--board-o,1);transition:border-radius .3s}
-.board-set{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
-.board-set.on{opacity:1;visibility:visible;transition:opacity .45s}
-.pcard{position:absolute;left:var(--x);top:var(--y);width:clamp(118px,25%,190px);background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px;
-  box-shadow:0 1px 2px rgba(17,17,17,.05),0 8px 24px -14px rgba(17,17,17,.25);
-  transform:translate(calc(var(--px,0px) + var(--ex,0px)),calc(var(--py,0px) + var(--ey,0px))) rotate(var(--rot)) scale(var(--s,1));
-  opacity:var(--co,1);transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .35s,border-color .3s,box-shadow .3s}
-.exploding .pcard{transition:none}
-.pcard:hover{--s:1.05;z-index:3;box-shadow:0 2px 4px rgba(17,17,17,.06),0 18px 40px -18px rgba(17,17,17,.35)}
-.pimg{aspect-ratio:4/3;background:var(--tint,var(--panel));border-radius:3px;display:grid;place-items:center}
-.pimg svg{width:84%;height:auto;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.pmeta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:7px}
-.pmeta .store{font-size:12px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pmeta b{font-size:12px;font-weight:500;color:var(--soft);white-space:nowrap}
-.board-set .pcard:nth-of-type(5n+1){--tint:#ffe1cf}.board-set .pcard:nth-of-type(5n+2){--tint:#dbe8ff}.board-set .pcard:nth-of-type(5n+3){--tint:#dff3e4}.board-set .pcard:nth-of-type(5n+4){--tint:#fff0c2}.board-set .pcard:nth-of-type(5n){--tint:#f0e0ff}
-.verdict{position:absolute;left:8px;top:8px;padding:3px 7px;border-radius:2px;font:600 11px/1.3 var(--sans);background:var(--ink);color:#fff;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;white-space:nowrap}
-.pcard.rejected{--co:.42}
-.pcard.rejected .verdict,.pcard.match .verdict{opacity:1;transform:none}
-.pcard.match{--s:1.08;z-index:2;border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,157,88,.2),0 18px 40px -18px rgba(17,17,17,.35)}
-.pcard.match .verdict{background:var(--accent)}
-.set-tag{position:absolute;left:14px;bottom:12px;z-index:4;display:flex;align-items:baseline;gap:10px;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;box-shadow:0 4px 14px -8px rgba(17,17,17,.3);opacity:var(--tag-o,1)}
-.set-tag b{font-weight:600}
-.set-tag span{color:var(--muted)}
-.agent-cursor{position:absolute;left:0;top:0;z-index:5;display:flex;align-items:flex-start;gap:2px;pointer-events:none;opacity:var(--tag-o,1);
-  transform:translate(var(--ax,60%),var(--ay,110%));transition:transform .5s cubic-bezier(.65,0,.35,1)}
-.agent-cursor svg{width:18px;height:18px;fill:var(--agent,var(--ink));stroke:#fff;stroke-width:1.2;stroke-linejoin:round;transition:fill .25s}
-.agent-cursor .who{margin-top:14px;display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 6px;border-radius:999px;background:var(--agent,var(--ink));color:#fff;font:600 11px/1.4 var(--sans);transition:background .25s}
-.agent-cursor .who em{font-style:normal}
-.agent-cursor .logo{width:12px;height:12px;flex:none;background:#fff;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
-.agent-cursor .logo.mono{-webkit-mask:none;mask:none;border-radius:50%;background:#fff;color:var(--agent);font:700 8px/12px var(--sans);text-align:center}
-.static-hero .hero-scroll{height:auto}
-.static-hero .hero-sticky{position:relative;height:auto;overflow:visible}
-.static-hero .hero-grid{height:auto;padding-block:48px}
-.static-hero .board{position:relative;left:auto;top:auto;width:100%!important;height:min(560px,70vh)!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pill.primary{background:var(--ink);color:#fff}
 .pill.primary:hover{background:var(--accent);color:#fff}
@@ -303,7 +264,7 @@ main{position:relative}
   .after-track{grid-template-columns:1fr 1fr;row-gap:16px}.after-track:before,.after-track li:after{display:none}
   .features{grid-template-columns:1fr}.feature:nth-child(odd){border-right:0}.feature:not(:last-child){border-bottom:1px solid var(--line)}
   .diffs li+li{border-left:0;border-top:1px solid var(--line)}
-  .hero-copy .lede{font-size:18px}.pcard{width:34%}.field-row{grid-template-columns:1fr}.nav{gap:16px}.diffs{grid-template-columns:1fr;gap:0}
+  .hero-copy .lede{font-size:18px}.field-row{grid-template-columns:1fr}.nav{gap:16px}.diffs{grid-template-columns:1fr;gap:0}
   .stats{grid-template-columns:1fr;gap:18px}.stat strong{font-size:40px}.stats.targets{grid-template-columns:1fr 1fr}.stats.targets strong{font-size:48px}
   .bench-row{grid-template-columns:96px 1fr 1fr;column-gap:12px;font-size:14px}.bench-row.head em{display:block;margin-left:0}
   .compare-row{grid-template-columns:1fr;gap:2px}.compare-row .arrow,.compare-head{display:none}
@@ -370,18 +331,6 @@ main{position:relative}
   .block{padding-block:52px}
   .pipeline{grid-template-columns:1fr}.step::after{display:none}
 }
-.static-hero .board-slot{display:none}
-/* the dense, endless canvas before the pop */
-.board-dense{position:absolute;left:50%;top:50%;width:320%;height:320%;display:grid;grid-template-columns:repeat(32,1fr);gap:14px;padding:14px;
-  align-content:center;transform:translate(-50%,-50%);transform-origin:50% 50%;opacity:0;pointer-events:none;will-change:transform,opacity}
-.dcard{background:#fff;border:1px solid var(--line);border-radius:5px;padding:5px;transform:rotate(var(--r));box-shadow:0 6px 16px -12px rgba(17,17,17,.3);transition:opacity .3s,box-shadow .3s,border-color .3s}
-.dcard img{display:block;width:100%;aspect-ratio:4/3;background:var(--tint);border-radius:3px}
-.dcard.chk{opacity:.28}
-.dcard.win{border-color:var(--accent);box-shadow:0 0 0 4px rgba(15,157,88,.35);opacity:1}
-.board.is-dense .board-set{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
-
-/* the page rises over the end of the pop, so there is no blank screen after it */
-.hero-scroll{margin-bottom:-88vh}
 .after-hero{position:relative;z-index:1;padding-top:0}
 
 /* the request figure, on the same canvas as the hero */
@@ -409,11 +358,6 @@ main{position:relative}
 .get p{font-size:15px;color:var(--soft);line-height:1.45}
 @media(max-width:860px){.gets{grid-template-columns:1fr 1fr}.hero-scroll{margin-bottom:0}.after-hero{padding-top:0}}
 @media(max-width:600px){.gets{grid-template-columns:1fr;padding:16px}}
-/* the crowd of agent cursors on the dense canvas */
-.agent-cursor.swarm{display:none}
-.board.is-dense .agent-cursor.swarm{display:flex;opacity:var(--swarm-o,1)}
-.agent-cursor.swarm{transform-origin:0 0;transform:translate(var(--ax,60%),var(--ay,110%)) scale(.55)}
-.board.is-dense .agent-cursor:not(.swarm){opacity:0}
 
 /* the stores and providers agents can buy from: grey logos scrolling past */
 .logos{padding:56px 0 8px;text-align:center}
@@ -436,51 +380,11 @@ html,body{overflow-x:clip}
   .nav a:not(.nav-cta){display:none}
   .nav .nav-cta{height:34px;padding:0 12px;font-size:13px}
 }
-@media(max-width:860px){
-  .static-hero .board{width:auto!important;margin-inline:16px;height:min(520px,72vh)!important}
-  .static-hero .pcard{width:29%;padding:6px}
-  .static-hero .pmeta .store,.static-hero .pmeta b{font-size:11px}
-  .static-hero .verdict{font-size:10px;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis}
-  .static-hero .hero-copy h1{font-size:40px}
-}
-/* stages: tabs across the top of the board and a tint per stage */
-.board{transition:border-radius .3s,background-color .6s}
-.board[data-stage=products]{background-color:#fff3ea}
-.board[data-stage=services]{background-color:#edf3ff}
-.board[data-stage=food]{background-color:#ecf8ef}
-.board-set{top:52px}
-.set-tabs{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:2px;padding:3px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px -8px rgba(17,17,17,.3);white-space:nowrap}
-.set-tabs i{font:600 14px/1 var(--sans);font-style:normal;padding:8px 14px;border-radius:999px;color:var(--muted);transition:background-color .35s,color .35s}
-.set-tabs i.on{background:var(--ink);color:#fff}
-.static-hero .set-tabs i[data-k=all]{display:none}
-@media(max-width:600px){.set-tabs i{font-size:13px;padding:7px 11px}}
-/* the hero opens as one white canvas across the page: the headline sits on it, the cards are
-   scattered around it, and scrolling gathers them into the board */
-.hero-scroll{margin-top:-64px;padding-top:0}
-.hero-grid{position:relative;z-index:7;pointer-events:none}
-.hero-copy{pointer-events:auto}
-.board{border:0;border-radius:0}
-.board.pre{background-color:#fff}
-.board .pcard{left:calc(var(--sx,var(--x)) * (1 - var(--g,1)) + var(--x) * var(--g,1));top:calc(var(--sy,var(--y)) * (1 - var(--g,1)) + var(--y) * var(--g,1));
-  transform:translate(calc(var(--px,0px) + var(--ex,0px)),calc(var(--py,0px) + var(--ey,0px))) rotate(calc(var(--rot) * (.25 + .75 * var(--g,1)))) scale(calc(var(--s,1) * var(--cs,1)))}
-.static-hero .hero-scroll{margin-top:0;margin-bottom:0}
-.static-hero .hero-grid{padding-block:28px 0;gap:24px}
-.static-hero .board{width:100%!important;margin:20px 0 0}
-/* desktop opens scattered from the first paint; no transitions until the first layout */
-@media (min-width:861px) and (pointer:fine) and (prefers-reduced-motion:no-preference){.board{--g:0;--cs:.86}}
-.board.boot .pcard{transition:none}
 .contact-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .contact-form button:disabled{cursor:default}
 
-/* desktop: the gathered board's columns span the whole canvas with equal margins on both sides */
-@media (min-width:861px){
-  .board .pcard{--cw:clamp(118px,25%,190px);
-    left:calc(var(--sx,var(--x)) * (1 - var(--g,1)) + (5% + var(--xf,0) * (90% - var(--cw))) * var(--g,1))}
-}
-
 /* phones: tap targets, a header with every link, a hero whose bottom row stays clear, and essay
    figures wide enough to read */
-.agent-cursor.flip .who{position:absolute;right:calc(100% - 6px);top:0}
 .prose a.pill{text-decoration:none}
 @media(hover:none){.tile:hover,.step:hover{transform:none}.get:hover{transform:rotate(var(--rot))}}
 @media(max-width:860px){
@@ -489,7 +393,6 @@ html,body{overflow-x:clip}
 @media(max-width:600px){
   .nav .nav-cta::after{display:none}
   .nav a:not(.nav-cta){padding-block:10px}
-  .static-hero .set-tag{display:none}
   .replay{padding:12px 0;margin-block:-12px}
   .footer-inner{gap:6px}
   .footer-links{gap:24px}
@@ -504,15 +407,10 @@ html,body{overflow-x:clip}
 }
 /* phones: the scroll story on a tall board that waits below the headline and slides up to fill the screen */
 .set-tabs .short{display:none}
-@media(max-width:600px){.set-tabs .long{display:none}.set-tabs .short{display:inline}}
-.mobile-hero .hero-scroll{height:400vh;height:400svh;margin-bottom:-60vh;margin-bottom:-60svh}
-.mobile-hero .hero-sticky{height:100vh;height:100svh}
-.mobile-hero .hero-grid{align-items:start;padding-top:92px}
-.mobile-hero .board-slot{display:none}
-.mobile-hero .hero-copy{transform:translateY(calc((1 - var(--copy,1)) * -32px))}
-.mobile-hero .hero-copy h1{font-size:40px}
-.mobile-hero .board .pcard{width:clamp(96px,29%,190px);padding:6px}
-.mobile-hero .pmeta .store,.mobile-hero .pmeta b{font-size:11px}
-.mobile-hero .verdict{font-size:10px;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis}
-.mobile-hero .set-tag{max-width:calc(100% - 28px)}
-.mobile-hero .set-tag span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Keep the playground within reach on narrow screens. */
+@media(max-width:485px){
+  .nav a[href="/about/"]{display:none}
+  .nav a.nav-play{display:inline}
+  .footer-links{gap:14px;flex-wrap:wrap}
+}
+@media(max-width:360px){.nav .nav-cta{display:none}}
