@@ -72,3 +72,13 @@ summary:hover strong,details[open] strong{color:#007344}
   #results,#history{max-height:none}.lab{padding-inline:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.merchant-link{display:inline-block;margin:0 0 14px;color:#007344;font-weight:600}.item summary>div{min-width:0;overflow-wrap:anywhere}
+.guide{margin:56px auto 10px;border-top:1px solid var(--line);padding-top:28px}
+.guide h2{font-size:28px;letter-spacing:-.045em;margin:0 0 14px}
+.guide summary{min-height:54px;justify-content:space-between;font-weight:600}
+.guide details{border-bottom:1px solid var(--line)}
+.guide p{max-width:720px;margin:0 0 16px;color:var(--soft);overflow-wrap:anywhere}
+.guide .pill{margin-top:24px}
+.guide code{font:13px var(--mono);color:#007344}
+.lab :focus-visible{outline:2px solid #009151;outline-offset:2px}
+@media(max-width:480px){.tools{flex-wrap:wrap;padding-block:8px;gap:6px}.tabs{gap:12px}.tools select{max-width:116px}}

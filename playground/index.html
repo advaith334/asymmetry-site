@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-search="examples">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
-  <meta name="description" content="Try Asymmetry product search with sample listings. Explore filters, inspect JSON and copy a request in Python, JavaScript or curl.">
+  <meta name="description" content="Try Asymmetry product search with example listings. Explore filters, inspect JSON and copy a request in Python, JavaScript or curl.">
   <title>Search playground | Asymmetry</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23111%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.2%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2215%22%20width%3D%2211%22%20height%3D%2211%22%20rx%3D%221.6%22%20fill%3D%22%230f9d58%22%20transform%3D%22rotate%2845%2020.5%2020.5%29%22%2F%3E%3C%2Fsvg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap">
   <link rel="stylesheet" href="/assets/site.css?v=50">
   <script src="/assets/site.js?v=49" defer></script>
-  <link rel="stylesheet" href="/assets/play.css?v=2">
-  <script src="/assets/play.js?v=3" defer></script>
+  <link rel="stylesheet" href="/assets/play.css?v=6">
+  <script src="/assets/play.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,7 +31,7 @@
     <div class="intro">
       <div>
         <h1>Search <span>playground</span></h1>
-        <p>Explore sample listings, inspect the JSON, and copy a request.</p>
+        <p id="intro">Explore sample listings, inspect JSON and copy a REST or MCP request.</p>
       </div>
       <div class="stack" aria-hidden="true">
         <img src="/assets/layer-merchants.webp" alt="">
@@ -54,7 +54,8 @@
           </div>
           <label>Source
             <select id="source">
-              <option value="">All sources</option>
+              <option value="">Google Shopping + Amazon</option>
+              <option value="target">Target</option>
               <option value="google_shopping">Google Shopping</option>
               <option value="amazon">Amazon</option>
             </select>
@@ -81,7 +82,7 @@
             <option value="asc">Price ↑</option>
             <option value="desc">Price ↓</option>
           </select>
-          <select aria-label="Language" id="language" hidden><option>curl</option><option>JavaScript</option><option>Python</option></select>
+          <select aria-label="Language" id="language" hidden><option>curl</option><option>JavaScript</option><option>Python</option><option>MCP</option></select>
           <button id="copy" hidden>Copy</button>
           <button id="clear" hidden>Clear history</button>
         </div>
@@ -91,10 +92,17 @@
       </section>
     </div>
     <div class="foot">
-      <span>Sandbox · Sample data only · No credits used</span>
+      <span id="notice">Example data · No live requests or charges</span>
       <button id="share"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span aria-live="polite">Copy request link</span></button>
     </div>
-    <noscript>Enable JavaScript to run sample searches.</noscript>
+    <section class="guide" aria-label="Developer quickstart">
+      <h2>Connect your agent</h2>
+      <details><summary>REST API</summary><p>Set <code>ASYM_BASE_URL</code> and <code>ASYM_API_KEY</code> on your server. Choose Code above and copy a curl, JavaScript or Python request. Prices use USD cents. The limit applies to each source.</p></details>
+      <details><summary>MCP</summary><p>Connect your MCP client to <code>/v1/mcp</code> on your API host with a bearer key. Select MCP in Code to inspect the JSON-RPC message for <code>search_products</code>. The search pilot cannot place orders.</p></details>
+      <details><summary>Limits and freshness</summary><p>Access and charges depend on the selected sources. Check the errors array for partial results. A 429 means a limit was reached. A 503 means no source could respond successfully. Confirm stock and the final price with the seller.</p></details>
+      <a class="pill dark" href="/#contact">Request API access</a>
+    </section>
+    <noscript>Enable JavaScript to run searches.</noscript>
   </main>
 </body>
 </html>

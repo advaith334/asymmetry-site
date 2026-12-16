@@ -1,14 +1,7 @@
-# asymmetry.so
+# Asymmetry public website
 
-The public website for Asymmetry. Every page is a complete HTML document; `assets/` holds the
-stylesheet, scripts and fonts. Pushing to `main` deploys to GitHub Pages at https://asymmetry.so.
+GitHub Pages publishes main at https://asymmetry.so. Preview with python3 -m http.server 4380 --bind 127.0.0.1 from this directory.
 
-Preview locally:
+The homepage layers follow scroll position. Reduced motion and short viewports use a static view. The public playground uses labeled, fictional examples in the browser. No API account is required. Code samples are intended for a developer's own server.
 
-```bash
-python3 -m http.server 8000
-```
-
-## Homepage and playground
-
-The homepage uses an inline SVG stack. Scroll progress controls the three planes in assets/layers.js. Reduced motion, short viewports and visitors without JS see a static illustration. The public playground at /playground/ filters fictional sample listings in the browser. Generated examples use ASYM_BASE_URL and ASYM_API_KEY in the developer's environment. Never put a private API key in this site.
+Only on a host with a same-origin POST /playground/search proxy, set data-search="live" on the playground HTML element. Live mode uses Target, waits for a visitor action, and never falls back to examples. Keep credentials, billing and inventory validation on the server. The snapshot mode is reserved for local development.
